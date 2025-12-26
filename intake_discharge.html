@@ -1,0 +1,191 @@
+<?php
+// PHP code to handle the form submission and update the database
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    // Database connection details
+    $servername = "localhost";
+    $username = "root"; // Your database username
+    $password = ""; // Your database password
+    $dbname = "hospital_db"; // Your database name
+
+    // Create a connection to the database
+    $conn = new mysqli($servername, $username, $password, $dbname);
+
+    // Check connection
+    if ($conn->connect_error) {
+        die("Connection failed: " . $conn->connect_error);
+    }
+
+    // Get the patient ID, status, and notes from the form
+    $patient_id = $_POST['patient-id'];
+    $status = $_POST['status'];
+    $notes = $_POST['notes'];
+    $signature = $_POST['signature']; // Base64 signature data
+
+    // If the status is 'discharge', update the discharge date
+    if ($status == 'discharge') {
+        $sql = "UPDATE admitted_patients SET date_of_discharge = NOW() WHERE patient_id = ?";
+        $stmt = $conn->prepare($sql);
+        $stmt->bind_param("i", $patient_id);
+        
+        if ($stmt->execute()) {
+            echo "Patient discharged successfully.";
+        } else {
+            echo "Error updating discharge date: " . $stmt->error;
+        }
+        $stmt->close();
+    }
+
+    // Optionally, you could also save the signature or any other relevant details to the database here
+
+    // Close the database connection
+    $conn->close();
+}
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthConnectSA - Intake & Discharge</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="stylesheader.css">
+    <link rel="stylesheet" href="sidebar.css">
+</head>
+<body>
+    <header class="header-v1">
+        <div class="logo">HealthConnectSA</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="registration.html">Register Patient</a></li>
+                <li><a href="patient_management.html">Manage Patients</a></li>
+                <li><a href="medication_management.php">Medication</a></li>
+                <li><a href="intake_discharge.php">Intake & Discharge</a></li>
+                <li><a href="real_time_tracking.html">Real-Time Tracking</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <style>
+  
+
+        /* Canvas styling */
+        .signature-pad {
+            border: 1px solid #000;
+            width: 100%;
+            height: 150px;
+            cursor: crosshair;
+        }
+
+        .clear-btn {
+            background-color: #f44336;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            margin-top: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+    </style>
+
+    <main>
+        <h1>Intake & Discharge Management</h1>
+        <form action="intake_discharge.php" method="post" onsubmit="submitForm(event)">
+            <label for="patient-id">Patient ID:</label>
+            <input type="text" id="patient-id" name="patient-id" required>
+
+            <label for="status">Status:</label>
+            <select id="status" name="status" required>
+                <option value="intake">Intake</option>
+                <option value="discharge">Discharge</option>
+            </select>
+
+            <label for="notes">Notes:</label>
+            <textarea id="notes" name="notes"></textarea>
+
+            <!-- Signature Pad -->
+            <label for="signature">Patient Signature:</label>
+            <canvas id="signaturePad" class="signature-pad"></canvas>
+            <button type="button" class="clear-btn" onclick="clearSignature()">Clear Signature</button>
+
+            <!-- Hidden input to store the base64 image data of the signature -->
+            <input type="hidden" name="signature" id="signature">
+
+            <input type="submit" value="Submit">
+        </form>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 HealthConnectSA. All Rights Reserved.</p>
+        <p>Follow us on <a href="#">Twitter</a> | <a href="#">Facebook</a> | <a href="#">Instagram</a></p>
+    </footer>
+
+    <script>
+        // Get the canvas element and context for drawing
+        const canvas = document.getElementById('signaturePad');
+        const context = canvas.getContext('2d');
+        let drawing = false;
+
+        // Ensure canvas size matches the container's size
+        canvas.width = canvas.offsetWidth;
+        canvas.height = canvas.offsetHeight;
+
+        // Get the canvas's position on the page
+        const canvasRect = canvas.getBoundingClientRect();
+
+        // Mouse and touch event handlers for drawing
+        canvas.addEventListener('mousedown', startDrawing);
+        canvas.addEventListener('mousemove', draw);
+        canvas.addEventListener('mouseup', stopDrawing);
+        canvas.addEventListener('mouseout', stopDrawing);
+
+        canvas.addEventListener('touchstart', startDrawing);
+        canvas.addEventListener('touchmove', draw);
+        canvas.addEventListener('touchend', stopDrawing);
+
+        function startDrawing(event) {
+            drawing = true;
+            context.beginPath();
+            context.moveTo(getX(event), getY(event));
+            event.preventDefault(); // Prevent scrolling on touch devices
+        }
+
+        function draw(event) {
+            if (!drawing) return;
+            context.lineTo(getX(event), getY(event));
+            context.strokeStyle = "#000";
+            context.lineWidth = 2;
+            context.stroke();
+            event.preventDefault();
+        }
+
+        function stopDrawing() {
+            drawing = false;
+        }
+
+        function getX(event) {
+            let x = event.clientX || event.touches[0].clientX;
+            return x - canvasRect.left;
+        }
+
+        function getY(event) {
+            let y = event.clientY || event.touches[0].clientY;
+            return y - canvasRect.top;
+        }
+
+        // Clear the signature pad
+        function clearSignature() {
+            context.clearRect(0, 0, canvas.width, canvas.height);
+            document.getElementById('signature').value = ''; // Clear the hidden input
+        }
+
+        // Convert the canvas drawing to base64 and store in hidden input
+        function submitForm(event) {
+            const signatureData = canvas.toDataURL();
+            document.getElementById('signature').value = signatureData;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthConnectSA - Registration</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header copied from index page -->
+    <header class="header-v1">
+        <div class="logo">HealthConnectSA</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="registration.html">Register Patient</a></li>
+                <li><a href="patient_management.html">Manage Patients</a></li>
+                <li><a href="medication_management.php">Medication</a></li>
+                <li><a href="intake_discharge.php">Intake & Discharge</a></li>
+                <li><a href="real_time_tracking.html">Real-Time Tracking</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <main>
+        <h1>Register New Patient</h1>
+        <form action="#" method="post">
+            <label for="name">Patient Name:</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="dob">Date of Birth:</label>
+            <input type="date" id="dob" name="dob" required>
+
+            <label for="gender">Gender:</label>
+            <select id="gender" name="gender" required>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="other">Other</option>
+            </select>
+
+            <label for="contact">Contact Number:</label>
+            <input type="tel" id="contact" name="contact" required>
+
+            <label for="id">ID Number:</label>
+            <input type="text" id="id" name="id" required>
+
+            <label for="address">Physical Address:</label>
+            <input type="text" id="address" name="address" required>
+
+            <label for="medicalAid">Medical Aid Scheme (if applicable):</label>
+            <input type="text" id="medicalAid" name="medicalAid">
+
+            <!-- Detailed Medical History Section -->
+            <fieldset>
+                <legend>Medical History</legend>
+
+                <label for="allergies">Known Allergies:</label>
+                <input type="text" id="allergies" name="allergies" placeholder="e.g., Penicillin, Nuts, etc.">
+
+                <label for="chronicConditions">Chronic Conditions:</label>
+                <input type="text" id="chronicConditions" name="chronicConditions" placeholder="e.g., Diabetes, Hypertension">
+
+                <label for="surgicalHistory">Surgical History:</label>
+                <textarea id="surgicalHistory" name="surgicalHistory" rows="3" placeholder="Describe any surgeries or procedures"></textarea>
+
+                <label for="recentSymptoms">Recent Symptoms or Complaints:</label>
+                <textarea id="recentSymptoms" name="recentSymptoms" rows="3" placeholder="e.g., Fever, Cough, Pain"></textarea>
+
+                <label for="immunizationStatus">Immunization Status:</label>
+                <select id="immunizationStatus" name="immunizationStatus">
+                    <option value="upToDate">Up-to-date</option>
+                    <option value="partial">Partially Up-to-date</option>
+                    <option value="unknown">Unknown</option>
+                </select>
+            </fieldset>
+
+            <!-- Current Medications Section -->
+            <label for="currentMedications">Current Medications:</label>
+            <textarea id="currentMedications" name="currentMedications" rows="2" placeholder="List current medications and dosages"></textarea>
+
+            <!-- Emergency Contact Details -->
+            <fieldset>
+                <legend>Emergency Contact Details</legend>
+
+                <label for="emergencyContact">Emergency Contact Name:</label>
+                <input type="text" id="emergencyContact" name="emergencyContact" required>
+
+                <label for="emergencyContactNumber">Emergency Contact Number:</label>
+                <input type="tel" id="emergencyContactNumber" name="emergencyContactNumber" required>
+
+                <label for="relationship">Relationship to Patient:</label>
+                <input type="text" id="relationship" name="relationship" placeholder="e.g., Parent, Spouse, Friend">
+            </fieldset>
+
+            <input type="submit" value="Register Patient">
+        </form>
+    </main>
+
+    <!-- Unified styling for all elements in one CSS file -->
+    <style>
+
+        /* Main content styles */
+        main {
+            padding: 20px;
+            flex: 1;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        input[type="tel"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+
+        input[type="submit"] {
+            background-color: #5fb611;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-size: 16px;
+            border-radius: 5px;
+            width: 100%;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #4cae4f;
+        }
+
+       
+    </style>
+</body>
+</html>
